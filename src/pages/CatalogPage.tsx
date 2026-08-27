@@ -1,42 +1,18 @@
-import { useState } from 'react'
 import { CharacterList } from '../components/CharacterList/CharacterList'
 import { Header } from '../components/Header/Header'
 import { SearchFilters } from '../components/SearchFilters/SearchFilters'
+import { useCharactersContext } from '../features/characters/presentation/context/useCharactersContext'
 
 export function CatalogPage() {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [status, setStatus] = useState('')
-  const [species, setSpecies] = useState('')
-  const [gender, setGender] = useState('')
-  const [page, setPage] = useState(1)
-
-  function updateSearchTerm(value: string) {
-    setSearchTerm(value)
-    setPage(1)
-  }
-
-  function updateStatus(value: string) {
-    setStatus(value)
-    setPage(1)
-  }
-
-  function updateSpecies(value: string) {
-    setSpecies(value)
-    setPage(1)
-  }
-
-  function updateGender(value: string) {
-    setGender(value)
-    setPage(1)
-  }
-
-  function clearFilters() {
-    setSearchTerm('')
-    setStatus('')
-    setSpecies('')
-    setGender('')
-    setPage(1)
-  }
+  const {
+    clearFilters,
+    filters: { gender, page, searchTerm, species, status },
+    setPage,
+    updateGender,
+    updateSearchTerm,
+    updateSpecies,
+    updateStatus,
+  } = useCharactersContext()
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-[#1a1a2e] px-4 py-12 font-[Nunito,sans-serif]">
