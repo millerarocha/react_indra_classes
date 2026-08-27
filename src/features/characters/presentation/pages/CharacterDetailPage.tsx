@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { Header } from '../../../../components/Header/Header'
+import { Header } from '../../../../shared/components/Header/Header'
 import { useCharacterDetail } from '../hooks/useCharacterDetail'
 
 function DetailState({ children }: { children: React.ReactNode }) {

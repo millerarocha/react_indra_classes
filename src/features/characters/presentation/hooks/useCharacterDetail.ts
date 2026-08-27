@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { CharacterDetail } from '../../domain/entities/CharacterDetail'
-import { fetchCharacterById } from '../../infrastructure/rickAndMortyCharacterService'
+import { fetchCharacterById } from '../../infrastructure/rickAndMortyCharacterApi'
 
 export function useCharacterDetail(characterId: string | undefined) {
   const normalizedId = Number(characterId)
